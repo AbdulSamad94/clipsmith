@@ -1,6 +1,6 @@
 services:
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.19
     volumes:
       - ollama_data:/root/.ollama
     healthcheck:
@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
   ollama-init:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.19
     depends_on:
       ollama:
         condition: service_healthy
@@ -24,7 +24,7 @@ services:
   clipsmith:
     build: .
     ports:
-      - "127.0.0.1:8765:8765"
+      - "${CLIPSMITH_BIND:-127.0.0.1}:8765:8765"
     depends_on:
       ollama:
         condition: service_healthy
@@ -36,12 +36,16 @@ services:
       OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
       CLIPSMITH_DATA_DIR: /app/data
-      # To allow access from LAN or a reverse proxy, add hostnames/IPs (comma-separated):
+      # To access Clipsmith from another machine on your LAN or behind a reverse proxy,
+      # set BOTH CLIPSMITH_BIND (e.g. 0.0.0.0 or your LAN IP) and CLIPSMITH_ALLOWED_HOSTS.
+      # WARNING: Clipsmith has no login/authentication — binding beyond 127.0.0.1 exposes it to that network.
       # CLIPSMITH_ALLOWED_HOSTS: clips.example.com,192.168.1.50
     volumes:
       - clipsmith_data:/app/data
+      - whisper_cache:/home/clipsmith/.cache
     restart: unless-stopped
 
 volumes:
   ollama_data:
   clipsmith_data:
+  whisper_cache:

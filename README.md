@@ -93,6 +93,14 @@ docker compose up --build
 
 Then open **http://127.0.0.1:8765**. On the first run, `ollama-init` automatically downloads the default AI model (`qwen3.5:4b`, about 3.3 GB); wait for that download to finish before starting your first AI job.
 
+To run without Ollama (using basic rule-based scoring instead):
+
+```
+AI_PROVIDER=none docker compose up --no-deps clipsmith
+```
+
+For access from another machine on your LAN, set both `CLIPSMITH_BIND` (e.g. `0.0.0.0` or your LAN IP) and `CLIPSMITH_ALLOWED_HOSTS`. **Warning:** Clipsmith has no authentication, so only expose it on trusted networks.
+
 ## Using it
 
 - **Clip settings:** pick the number of clips, the clip length and the aspect ratio (9:16, 1:1 or 16:9). Choose a caption style (each one shows a live preview; besides the original three there are Comic, Impact, Tall and a "Build-up" style where words appear one by one as they are spoken) and framing, and switch the opening hook text and pause/"uh" removal on or off.
