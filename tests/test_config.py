@@ -40,3 +40,4 @@ def test_ollama_detected_from_executable(clean_env, tmp_path):
     exe.write_text("")
     clean_env.setattr(config, "OLLAMA_EXE", str(exe))
     assert config.ai_provider() == "ollama"
+
