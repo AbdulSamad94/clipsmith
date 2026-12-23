@@ -789,7 +789,7 @@ async function loadYouTube() {
   try { yt = await api("/api/youtube"); } catch { return; }
   const el = $("#yt");
   if (!yt.configured) {
-    el.innerHTML = `<a class="ytbadge" href="${SETUP_DOC}" target="_blank" rel="noopener"><span class="ytdot"></span>Set up YouTube posting</a>`;
+    el.innerHTML = `<a class="ytbadge" href="${SETUP_DOC}" target="_blank" rel="noopener"><span class="ytdot"></span>YouTube: not set up (add keys to .env)</a>`;
   } else if (!yt.connected) {
     el.innerHTML = `<a class="ytbadge" href="/api/youtube/connect"><span class="ytdot"></span>Connect YouTube</a>`;
   } else {
