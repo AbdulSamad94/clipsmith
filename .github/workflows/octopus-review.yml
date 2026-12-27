@@ -18,3 +18,5 @@ jobs:
     steps:
       # Pinned to an exact commit (v1): this step holds a write token.
       - uses: octopusreview/action@c7156c0dc465c20e8b06da84b92b64f9ae8c7c36 # v1
+        # Octopus is an outside service: when it is down, don't mark the PR as failed.
+        continue-on-error: true
